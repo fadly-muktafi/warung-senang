@@ -4,8 +4,8 @@
 
     <!-- Teks Header -->
     <div class="mb-8 text-center">
-        <h1 class="text-3xl font-bold text-gray-800">Sign In</h1>
-        <p class="mt-2 text-base text-gray-500">Welcome back, please sign in to continue.</p>
+        <h1 class="text-3xl font-bold text-gray-800">Masuk</h1>
+        <p class="mt-2 text-base text-gray-500">Selamat datang kembali, silakan masuk untuk melanjutkan.</p>
     </div>
 
     {{-- PERUBAHAN: Menambah jarak vertikal antar elemen form menjadi lebih besar (space-y-6) --}}
@@ -21,7 +21,7 @@
 
         <!-- Password -->
         <div>
-            <x-input-label for="password" :value="__('Password')" />
+            <x-input-label for="password" :value="__('Kata Sandi')" />
             <x-text-input id="password" class="block mt-1 w-full"
                             type="password"
                             name="password"
@@ -33,12 +33,12 @@
         <div class="flex items-center justify-between">
             <label for="remember_me" class="inline-flex items-center">
                 <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
+                <span class="ms-2 text-sm text-gray-600">{{ __('Ingat saya') }}</span>
             </label>
 
             @if (Route::has('password.request'))
                 <a class="text-sm text-indigo-600 hover:text-indigo-500 font-medium" href="{{ route('password.request') }}">
-                    {{ __('Forgot password?') }}
+                    {{ __('Lupa kata sandi?') }}
                 </a>
             @endif
         </div>
@@ -47,15 +47,15 @@
         {{-- PERUBAHAN: Memberi jarak atas lebih besar (pt-2) sebelum tombol --}}
         <div class="pt-2">
             <x-primary-button class="w-full justify-center">
-                {{ __('Sign In') }}
+                {{ __('Masuk') }}
             </x-primary-button>
         </div>
         
         <!-- Tautan ke Halaman Register -->
         <div class="text-center text-sm text-gray-600">
-            Don't have an account?
+            Belum punya akun?
             <a href="{{ route('register') }}" class="font-semibold text-indigo-600 hover:text-indigo-500">
-                Sign up
+                Daftar
             </a>
         </div>
     </form>

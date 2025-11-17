@@ -44,7 +44,7 @@ class UserController extends Controller
             'role' => $request->role,
         ]);
 
-        return to_route('admin.users.index')->with('success', 'User created successfully.');
+        return to_route('admin.users.index')->with('success', 'Pengguna berhasil dibuat.');
     }
 
     /**
@@ -82,7 +82,7 @@ class UserController extends Controller
 
         $user->update($data);
 
-        return to_route('admin.users.index')->with('success', 'User updated successfully.');
+        return to_route('admin.users.index')->with('success', 'Pengguna berhasil diperbarui.');
     }
 
     /**
@@ -92,6 +92,6 @@ class UserController extends Controller
     {
         $user->delete();
 
-        return to_route('admin.users.index')->with('danger', 'User deleted successfully.');
+        return to_route('admin.users.index')->with('danger', 'Pengguna berhasil dihapus.');
     }
 }

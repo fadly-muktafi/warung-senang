@@ -40,7 +40,7 @@ class RestaurantTableController extends Controller
             'status' => $request->status,
         ]);
 
-        return to_route('admin.tables.index')->with('success', 'Table created successfully.');
+        return to_route('admin.tables.index')->with('success', 'Meja berhasil dibuat.');
     }
 
     /**
@@ -74,7 +74,7 @@ class RestaurantTableController extends Controller
             'status' => $request->status,
         ]);
 
-        return to_route('admin.tables.index')->with('success', 'Table updated successfully.');
+        return to_route('admin.tables.index')->with('success', 'Meja berhasil diperbarui.');
     }
 
     /**
@@ -84,6 +84,6 @@ class RestaurantTableController extends Controller
     {
         $table->delete();
 
-        return to_route('admin.tables.index')->with('danger', 'Table deleted successfully.');
+        return to_route('admin.tables.index')->with('danger', 'Meja berhasil dihapus.');
     }
 }

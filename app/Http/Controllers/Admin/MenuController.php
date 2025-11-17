@@ -40,7 +40,7 @@ class MenuController extends Controller
             'harga' => $request->harga,
         ]);
 
-        return to_route('admin.menus.index')->with('success', 'Menu created successfully.');
+        return to_route('admin.menus.index')->with('success', 'Menu berhasil dibuat.');
     }
 
     /**
@@ -74,7 +74,7 @@ class MenuController extends Controller
             'harga' => $request->harga,
         ]);
 
-        return to_route('admin.menus.index')->with('success', 'Menu updated successfully.');
+        return to_route('admin.menus.index')->with('success', 'Menu berhasil diperbarui.');
     }
 
     /**
@@ -84,6 +84,6 @@ class MenuController extends Controller
     {
         $menu->delete();
 
-        return to_route('admin.menus.index')->with('danger', 'Menu deleted successfully.');
+        return to_route('admin.menus.index')->with('danger', 'Menu berhasil dihapus.');
     }
 }

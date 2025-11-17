@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Top 10 Best-Selling Menu Items') }}
+            {{ __('10 Item Menu Terlaris') }}
         </h2>
     </x-slot>
 
@@ -10,17 +10,17 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 bg-white border-b border-gray-200">
                     <div class="mb-4 no-print">
-                        <a href="{{ route('owner.reports.index') }}" class="text-soft-green-500 hover:text-soft-green-700">&larr; Back to Sales Reports</a>
+                        <a href="{{ route('owner.reports.index') }}" class="text-soft-green-500 hover:text-soft-green-700">&larr; Kembali ke Laporan Penjualan</a>
                         <button type="button" onclick="window.print()" class="ml-4 bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
-                            Print to PDF
+                            Cetak ke PDF
                         </button>
                     </div>
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Rank</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Menu Name</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total Sold</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Peringkat</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nama Menu</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total Terjual</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-200">
@@ -32,7 +32,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="3" class="text-center py-4">No sales data found.</td>
+                                    <td colspan="3" class="text-center py-4">Tidak ada data penjualan yang ditemukan.</td>
                                 </tr>
                             @endforelse
                         </tbody>

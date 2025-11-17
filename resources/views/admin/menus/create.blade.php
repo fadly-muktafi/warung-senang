@@ -2,10 +2,10 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ __('Create New Menu') }}
+                {{ __('Buat Menu Baru') }}
             </h2>
             <a href="{{ route('admin.menus.index') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">
-                &larr; Back to List
+                &larr; Kembali ke Daftar
             </a>
         </div>
     </x-slot>
@@ -15,8 +15,8 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 sm:p-8">
                     <div class="mb-6">
-                        <h3 class="text-lg font-medium leading-6 text-gray-900">Menu Details</h3>
-                        <p class="mt-1 text-sm text-gray-500">Please fill in the information below to add a new menu item.</p>
+                        <h3 class="text-lg font-medium leading-6 text-gray-900">Detail Menu</h3>
+                        <p class="mt-1 text-sm text-gray-500">Silakan isi informasi di bawah ini untuk menambahkan item menu baru.</p>
                     </div>
 
                     <form method="POST" action="{{ route('admin.menus.store') }}">
@@ -24,10 +24,10 @@
                         <div class="space-y-6">
                             {{-- Input Nama Menu --}}
                             <div>
-                                <label for="nama_menu" class="block text-sm font-medium text-gray-700"> Menu Name </label>
+                                <label for="nama_menu" class="block text-sm font-medium text-gray-700"> Nama Menu </label>
                                 <div class="mt-1">
                                     {{-- PERBAIKAN DI SINI --}}
-                                    <input type="text" id="nama_menu" name="nama_menu" value="{{ old('nama_menu') }}" placeholder="e.g. Nasi Goreng Spesial"
+                                    <input type="text" id="nama_menu" name="nama_menu" value="{{ old('nama_menu') }}" placeholder="contoh: Nasi Goreng Spesial"
                                            class="block w-full rounded-md shadow-sm sm:text-sm
                                            @error('nama_menu')
                                                 border-red-300 text-red-900 placeholder-red-300 focus:border-red-500 focus:ring-red-500
@@ -44,7 +44,7 @@
 
                             {{-- Input Harga --}}
                             <div>
-                                <label for="harga" class="block text-sm font-medium text-gray-700"> Price </label>
+                                <label for="harga" class="block text-sm font-medium text-gray-700"> Harga </label>
                                 <div class="mt-1 relative rounded-md shadow-sm">
                                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                         <span class="text-gray-500 sm:text-sm"> Rp </span>
@@ -72,10 +72,10 @@
                         {{-- Action Buttons --}}
                         <div class="mt-8 pt-5 border-t border-gray-200 flex items-center justify-end space-x-3">
                             <a href="{{ route('admin.menus.index') }}" class="px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
-                                Cancel
+                                Batal
                             </a>
                             <button type="submit" class="inline-flex items-center px-4 py-2 bg-slate-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-slate-700 focus:bg-slate-700 active:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
-                                Save Menu
+                                Simpan Menu
                             </button>
                         </div>
                     </form>

@@ -18,7 +18,6 @@ Route::get('/about', function () {
     return view('about');
 })->name('about');
 
-// This will be the main redirect after login
 Route::get('/dashboard', RedirectController::class)->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -36,7 +35,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/dashboard', AdminDashboardController::class)->name('dashboard');
     Route::resource('tables', RestaurantTableController::class);
     Route::resource('users', UserController::class);
-    // Add other admin routes here
 });
 
 // Routes accessible by Admin and Kasir
@@ -52,12 +50,10 @@ Route::middleware(['auth', 'waiter'])->prefix('waiter')->name('waiter.')->group(
     Route::get('/dashboard', WaiterDashboardController::class)->name('dashboard');
     Route::get('select-table', [OrderController::class, 'select_table'])->name('orders.select_table');
     
-    // RUTE BARU DITAMBAHKAN DI SINI
     Route::patch('orders/{order}/update-status', [OrderController::class, 'updateStatus'])->name('orders.update_status');
     
     Route::resource('orders', OrderController::class);
     Route::resource('reports', WaiterReportController::class);
-    // Add other waiter routes here
 });
 
 use App\Http\Controllers\Kasir\TransactionController;
@@ -69,7 +65,6 @@ Route::middleware(['auth', 'kasir'])->prefix('kasir')->name('kasir.')->group(fun
     Route::get('transactions/{transaction}/receipt', [TransactionController::class, 'receipt'])->name('transactions.receipt');
     Route::resource('transactions', TransactionController::class)->except(['create', 'store', 'edit', 'destroy']);
     Route::resource('reports', ReportController::class);
-    // Add other cashier routes here
 });
 
 use App\Http\Controllers\Owner\ReportController as OwnerReportController;
@@ -79,7 +74,6 @@ Route::middleware(['auth', 'owner'])->prefix('owner')->name('owner.')->group(fun
     Route::get('/dashboard', OwnerDashboardController::class)->name('dashboard');
     Route::get('reports/best-selling', [OwnerReportController::class, 'bestSelling'])->name('reports.best-selling');
     Route::resource('reports', OwnerReportController::class);
-    // Add other owner routes here
 });
 
 require __DIR__.'/auth.php';

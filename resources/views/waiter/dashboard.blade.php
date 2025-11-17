@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Waiter Dashboard') }}
+            {{ __('Dasbor Pelayan') }}
         </h2>
     </x-slot>
 
@@ -11,8 +11,8 @@
             {{-- Welcome Banner --}}
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg mb-8">
                 <div class="p-6 text-gray-900 border-b border-gray-200">
-                    <h3 class="text-2xl font-semibold text-gray-800">Welcome back, {{ Auth::user()->name }}!</h3>
-                    <p class="mt-1 text-gray-600">Here's your operational overview for today.</p>
+                    <h3 class="text-2xl font-semibold text-gray-800">Selamat datang kembali, {{ Auth::user()->name }}!</h3>
+                    <p class="mt-1 text-gray-600">Berikut adalah gambaran operasional Anda untuk hari ini.</p>
                 </div>
             </div>
 
@@ -27,7 +27,7 @@
                         </div>
                         <div class="ml-4">
                             <dt class="text-sm font-medium text-gray-500 truncate">
-                                Orders Ready to Serve
+                                Pesanan Siap Disajikan
                             </dt>
                             <dd class="text-3xl font-semibold text-gray-900">
                                 {{ $ordersReadyToServe }}
@@ -44,7 +44,7 @@
                         </div>
                         <div class="ml-4">
                             <dt class="text-sm font-medium text-gray-500 truncate">
-                                My Active Orders
+                                Pesanan Aktif Saya
                             </dt>
                             <dd class="text-3xl font-semibold text-gray-900">
                                {{ $myActiveOrders }}
@@ -61,7 +61,7 @@
                         </div>
                         <div class="ml-4">
                             <dt class="text-sm font-medium text-gray-500 truncate">
-                                Available Tables
+                                Meja Tersedia
                             </dt>
                             <dd class="text-3xl font-semibold text-gray-900">
                                 {{ $availableTables }}
@@ -77,24 +77,23 @@
                 <!-- Ready to Serve List -->
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6">
-                         <h3 class="text-lg font-medium text-gray-900">Ready to Serve</h3>
+                         <h3 class="text-lg font-medium text-gray-900">Siap Disajikan</h3>
                          <div class="mt-4 flow-root">
                             <ul role="list" class="-my-5 divide-y divide-gray-200">
                                 @forelse ($readyOrdersList as $order)
                                     <li class="py-4">
                                         <div class="flex items-center space-x-4">
                                             <div class="flex-1 min-w-0">
-                                                <p class="text-sm font-medium text-gray-900 truncate">Order #{{ $order->id }}</p>
-                                                <p class="text-sm text-gray-500 truncate">For Table: {{ $order->restaurantTable->nomor_meja ?? 'N/A' }}</p>
+                                                <p class="text-sm font-medium text-gray-900 truncate">Pesanan #{{ $order->id }}</p>
+                                                <p class="text-sm text-gray-500 truncate">Untuk Meja: {{ $order->restaurantTable->nomor_meja ?? 'N/A' }}</p>
                                             </div>
                                             <div>
-                                                {{-- Tombol ini bisa diarahkan ke halaman detail pesanan --}}
-                                                <a href="#" class="inline-flex items-center shadow-sm px-2.5 py-0.5 border border-gray-300 text-sm leading-5 font-medium rounded-full text-gray-700 bg-white hover:bg-gray-50">View</a>
+                                                <a href="waiter.orders.show" class="inline-flex items-center shadow-sm px-2.5 py-0.5 border border-gray-300 text-sm leading-5 font-medium rounded-full text-gray-700 bg-white hover:bg-gray-50">Lihat</a>
                                             </div>
                                         </div>
                                     </li>
                                 @empty
-                                    <li class="py-4 text-center text-gray-500 text-sm">No orders are ready to be served.</li>
+                                    <li class="py-4 text-center text-gray-500 text-sm">Tidak ada pesanan yang siap disajikan.</li>
                                 @endforelse
                             </ul>
                          </div>
@@ -104,25 +103,35 @@
                 <!-- My Recent Orders List -->
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6">
-                        <h3 class="text-lg font-medium text-gray-900">My Recent Active Orders</h3>
+                        <h3 class="text-lg font-medium text-gray-900">Pesanan Aktif Terbaru Saya</h3>
                         <div class="mt-4 flow-root">
                             <ul role="list" class="-my-5 divide-y divide-gray-200">
                                 @forelse ($myRecentOrdersList as $order)
                                     <li class="py-4">
                                         <div class="flex items-center space-x-4">
                                             <div class="flex-1 min-w-0">
-                                                <p class="text-sm font-medium text-gray-900 truncate">Order #{{ $order->id }}</p>
-                                                <p class="text-sm text-gray-500 truncate">Table: {{ $order->restaurantTable->nomor_meja ?? 'N/A' }}</p>
+                                                <p class="text-sm font-medium text-gray-900 truncate">Pesanan #{{ $order->id }}</p>
+                                                <p class="text-sm text-gray-500 truncate">Meja: {{ $order->restaurantTable->nomor_meja ?? 'N/A' }}</p>
                                             </div>
                                             <div>
                                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                                    {{ ucfirst($order->status) }}
+                                                    @if($order->status == 'processing')
+                                                        Sedang Diproses
+                                                    @elseif($order->status == 'ready')
+                                                        Siap Disajikan
+                                                    @elseif($order->status == 'served')
+                                                        Tersaji
+                                                    @elseif($order->status == 'paid')
+                                                        Terbayar
+                                                    @else
+                                                        {{ ucfirst($order->status) }}
+                                                    @endif
                                                 </span>
                                             </div>
                                         </div>
                                     </li>
                                 @empty
-                                    <li class="py-4 text-center text-gray-500 text-sm">You have no active orders.</li>
+                                    <li class="py-4 text-center text-gray-500 text-sm">Anda tidak memiliki pesanan aktif.</li>
                                 @endforelse
                             </ul>
                         </div>

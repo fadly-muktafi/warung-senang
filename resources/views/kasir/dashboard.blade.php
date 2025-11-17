@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Cashier Dashboard') }}
+            {{ __('Dasbor Kasir') }}
         </h2>
     </x-slot>
 
@@ -11,8 +11,8 @@
             {{-- Welcome Banner --}}
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg mb-8">
                 <div class="p-6 text-gray-900 border-b border-gray-200">
-                    <h3 class="text-2xl font-semibold text-gray-800">Welcome back, {{ Auth::user()->name }}!</h3>
-                    <p class="mt-1 text-gray-600">Here's a summary of today's transactions.</p>
+                    <h3 class="text-2xl font-semibold text-gray-800">Selamat datang kembali, {{ Auth::user()->name }}!</h3>
+                    <p class="mt-1 text-gray-600">Berikut adalah ringkasan transaksi hari ini.</p>
                 </div>
             </div>
 
@@ -27,7 +27,7 @@
                         </div>
                         <div class="ml-4">
                             <dt class="text-sm font-medium text-gray-500 truncate">
-                                Pending Payments
+                                Pembayaran Tertunda
                             </dt>
                             <dd class="text-3xl font-semibold text-gray-900">
                                 {{ $pendingPaymentsCount }}
@@ -44,7 +44,7 @@
                         </div>
                         <div class="ml-4">
                             <dt class="text-sm font-medium text-gray-500 truncate">
-                                Today's Revenue
+                                Pendapatan Hari Ini
                             </dt>
                             <dd class="text-2xl font-semibold text-gray-900">
                                Rp {{ number_format($todayRevenue, 0, ',', '.') }}
@@ -61,7 +61,7 @@
                         </div>
                         <div class="ml-4">
                             <dt class="text-sm font-medium text-gray-500 truncate">
-                                Today's Transactions
+                                Transaksi Hari Ini
                             </dt>
                             <dd class="text-3xl font-semibold text-gray-900">
                                 {{ $todayTransactionsCount }}
@@ -77,24 +77,24 @@
                 <!-- Pending Payments List -->
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6">
-                         <h3 class="text-lg font-medium text-gray-900">Awaiting Payment</h3>
+                         <h3 class="text-lg font-medium text-gray-900">Menunggu Pembayaran</h3>
                          <div class="mt-4 flow-root">
                             <ul role="list" class="-my-5 divide-y divide-gray-200">
                                 @forelse ($pendingPaymentsList as $order)
                                     <li class="py-4">
                                         <div class="flex items-center space-x-4">
                                             <div class="flex-1 min-w-0">
-                                                <p class="text-sm font-medium text-gray-900 truncate">Order #{{ $order->id }} (Table: {{ $order->restaurantTable->nomor_meja }})</p>
+                                                <p class="text-sm font-medium text-gray-900 truncate">Pesanan #{{ $order->id }} (Meja: {{ $order->restaurantTable->nomor_meja }})</p>
                                                 <p class="text-sm text-gray-500 truncate">Rp {{ number_format($order->total_amount, 0, ',', '.') }}</p>
                                             </div>
                                             <div>
                                                 {{-- Process the existing order for payment --}}
-                                                <a href="{{ route('kasir.transactions.show', $order->id) }}" class="inline-flex items-center shadow-sm px-3 py-1 border border-transparent text-sm leading-5 font-medium rounded-full text-white bg-green-600 hover:bg-green-700">Process</a>
+                                                <a href="{{ route('kasir.transactions.show', $order->id) }}" class="inline-flex items-center shadow-sm px-3 py-1 border border-transparent text-sm leading-5 font-medium rounded-full text-white bg-green-600 hover:bg-green-700">Proses</a>
                                             </div>
                                         </div>
                                     </li>
                                 @empty
-                                    <li class="py-4 text-center text-gray-500 text-sm">No orders are awaiting payment.</li>
+                                    <li class="py-4 text-center text-gray-500 text-sm">Tidak ada pesanan yang menunggu pembayaran.</li>
                                 @endforelse
                             </ul>
                          </div>
@@ -104,23 +104,23 @@
                 <!-- Today's Completed Transactions List -->
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6">
-                        <h3 class="text-lg font-medium text-gray-900">Today's Completed Transactions</h3>
+                        <h3 class="text-lg font-medium text-gray-900">Transaksi Selesai Hari Ini</h3>
                         <div class="mt-4 flow-root">
                             <ul role="list" class="-my-5 divide-y divide-gray-200">
                                 @forelse ($completedTransactionsList as $order)
                                     <li class="py-4">
                                         <div class="flex items-center space-x-4">
                                             <div class="flex-1 min-w-0">
-                                                <p class="text-sm font-medium text-gray-900 truncate">Order #{{ $order->id }} (Table: {{ $order->restaurantTable->nomor_meja }})</p>
+                                                <p class="text-sm font-medium text-gray-900 truncate">Pesanan #{{ $order->id }} (Meja: {{ $order->restaurantTable->nomor_meja }})</p>
                                                 <p class="text-sm text-gray-500 truncate">{{ $order->updated_at->format('H:i A') }}</p>
                                             </div>
                                             <div>
-                                                <a href="{{ route('kasir.transactions.receipt', $order->id) }}" class="inline-flex items-center shadow-sm px-2.5 py-0.5 border border-gray-300 text-sm leading-5 font-medium rounded-full text-gray-700 bg-white hover:bg-gray-50">Receipt</a>
+                                                <a href="{{ route('kasir.transactions.receipt', $order->id) }}" class="inline-flex items-center shadow-sm px-2.5 py-0.5 border border-gray-300 text-sm leading-5 font-medium rounded-full text-gray-700 bg-white hover:bg-gray-50">Struk</a>
                                             </div>
                                         </div>
                                     </li>
                                 @empty
-                                    <li class="py-4 text-center text-gray-500 text-sm">No transactions have been completed today.</li>
+                                    <li class="py-4 text-center text-gray-500 text-sm">Tidak ada transaksi yang selesai hari ini.</li>
                                 @endforelse
                             </ul>
                         </div>

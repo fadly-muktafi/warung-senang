@@ -2,10 +2,10 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ __('Create New Table') }}
+                {{ __('Buat Meja Baru') }}
             </h2>
             <a href="{{ route('admin.tables.index') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">
-                &larr; Back to List
+                &larr; Kembali ke Daftar
             </a>
         </div>
     </x-slot>
@@ -16,8 +16,8 @@
                 <div class="p-6 sm:p-8">
                     {{-- Header Form --}}
                     <div class="mb-6">
-                        <h3 class="text-lg font-medium leading-6 text-gray-900">Table Information</h3>
-                        <p class="mt-1 text-sm text-gray-500">Fill in the details to add a new table.</p>
+                        <h3 class="text-lg font-medium leading-6 text-gray-900">Informasi Meja</h3>
+                        <p class="mt-1 text-sm text-gray-500">Isi detail untuk menambahkan meja baru.</p>
                     </div>
 
                     <form method="POST" action="{{ route('admin.tables.store') }}">
@@ -25,9 +25,9 @@
                         <div class="space-y-6">
                             {{-- Input Nomor Meja --}}
                             <div>
-                                <label for="nomor_meja" class="block text-sm font-medium text-gray-700"> Table Number </label>
+                                <label for="nomor_meja" class="block text-sm font-medium text-gray-700"> Nomor Meja </label>
                                 <div class="mt-1">
-                                    <input type="text" id="nomor_meja" name="nomor_meja" value="{{ old('nomor_meja') }}" placeholder="e.g. A1, 12, VIP-3"
+                                    <input type="text" id="nomor_meja" name="nomor_meja" value="{{ old('nomor_meja') }}" placeholder="contoh: A1, 12, VIP-3"
                                            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm
                                            @error('nomor_meja') text-red-900 placeholder-red-300 @enderror" />
                                 </div>
@@ -46,8 +46,8 @@
                                     <select id="status" name="status"
                                             class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm
                                             @error('status') @enderror">
-                                        <option value="available" @selected(old('status') == 'available')>Available</option>
-                                        <option value="occupied" @selected(old('status') == 'occupied')>Occupied</option>
+                                        <option value="available" @selected(old('status') == 'available')>Tersedia</option>
+                                        <option value="occupied" @selected(old('status') == 'occupied')>Terisi</option>
                                         {{-- Anda bisa menambahkan status lain jika perlu, misal: 'reserved' --}}
                                     </select>
                                 </div>
@@ -63,10 +63,10 @@
                         {{-- Action Buttons --}}
                         <div class="mt-8 pt-5 border-t border-gray-200 flex items-center justify-end space-x-3">
                             <a href="{{ route('admin.tables.index') }}" class="px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
-                                Cancel
+                                Batal
                             </a>
                             <button type="submit" class="inline-flex items-center px-4 py-2 bg-slate-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-slate-700 focus:bg-slate-700 active:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
-                                Save Table
+                                Simpan Meja
                             </button>
                         </div>
                     </form>

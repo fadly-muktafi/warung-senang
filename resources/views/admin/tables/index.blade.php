@@ -2,13 +2,13 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
-                {{ __('Table Management') }}
+                {{ __('Manajemen Meja') }}
             </h2>
             <a href="{{ route('admin.tables.create') }}" class="inline-flex items-center px-4 py-2 bg-slate-800 border border-transparent rounded-md font-semibold text-sm text-white hover:bg-slate-700 focus:bg-slate-700 active:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 transition ease-in-out duration-150">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                 </svg>
-                New Table
+                Meja Baru
             </a>
         </div>
     </x-slot>
@@ -45,10 +45,10 @@
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
                                 <tr>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Table Number</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nomor Meja</th>
                                     <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
                                     <th scope="col" class="relative px-6 py-3">
-                                        <span class="sr-only">Actions</span>
+                                        <span class="sr-only">Aksi</span>
                                     </th>
                                 </tr>
                             </thead>
@@ -61,22 +61,26 @@
                                         <td class="px-6 py-4 whitespace-nowrap">
                                             {{-- Status badge yang lebih halus --}}
                                             <span class="px-2.5 py-0.5 inline-flex text-xs leading-5 font-semibold rounded-full {{ $table->status == 'available' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' }}">
-                                                {{ ucfirst($table->status) }}
+                                                @if($table->status == 'available')
+                                                    Tersedia
+                                                @else
+                                                    Terisi
+                                                @endif
                                             </span>
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-4">
                                             <a href="{{ route('admin.tables.edit', $table->id) }}" class="text-indigo-600 hover:text-indigo-900">Edit</a>
-                                            <form class="inline-block" action="{{ route('admin.tables.destroy', $table->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this table?');">
+                                            <form class="inline-block" action="{{ route('admin.tables.destroy', $table->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus meja ini?');">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="text-red-600 hover:text-red-900">Delete</button>
+                                                <button type="submit" class="text-red-600 hover:text-red-900">Hapus</button>
                                             </form>
                                         </td>
                                     </tr>
                                 @empty
                                     <tr>
                                         <td colspan="3" class="px-6 py-12 text-center text-gray-500">
-                                            No tables found.
+                                            Tidak ada meja yang ditemukan.
                                         </td>
                                     </tr>
                                 @endforelse

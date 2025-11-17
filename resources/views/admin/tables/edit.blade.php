@@ -2,10 +2,10 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ __('Edit Table') }}
+                {{ __('Edit Meja') }}
             </h2>
             <a href="{{ route('admin.tables.index') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">
-                &larr; Back to List
+                &larr; Kembali ke Daftar
             </a>
         </div>
     </x-slot>
@@ -16,8 +16,8 @@
                 <div class="p-6 sm:p-8">
                     {{-- Header Form --}}
                     <div class="mb-6">
-                        <h3 class="text-lg font-medium leading-6 text-gray-900">Editing Table: {{ $table->nomor_meja }}</h3>
-                        <p class="mt-1 text-sm text-gray-500">Update the table information below.</p>
+                        <h3 class="text-lg font-medium leading-6 text-gray-900">Mengedit Meja: {{ $table->nomor_meja }}</h3>
+                        <p class="mt-1 text-sm text-gray-500">Perbarui informasi meja di bawah ini.</p>
                     </div>
 
                     <form method="POST" action="{{ route('admin.tables.update', $table->id) }}">
@@ -26,7 +26,7 @@
                         <div class="space-y-6">
                             {{-- Input Nomor Meja --}}
                             <div>
-                                <label for="nomor_meja" class="block text-sm font-medium text-gray-700"> Table Number </label>
+                                <label for="nomor_meja" class="block text-sm font-medium text-gray-700"> Nomor Meja </label>
                                 <div class="mt-1">
                                     <input type="text" id="nomor_meja" name="nomor_meja" value="{{ old('nomor_meja', $table->nomor_meja) }}"
                                            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm
@@ -48,8 +48,8 @@
                                             class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm
                                             @error('status') @enderror">
                                         {{-- Menggunakan @selected directive untuk kode yang lebih bersih --}}
-                                        <option value="available" @selected(old('status', $table->status) == 'available')>Available</option>
-                                        <option value="occupied" @selected(old('status', $table->status) == 'occupied')>Occupied</option>
+                                        <option value="available" @selected(old('status', $table->status) == 'available')>Tersedia</option>
+                                        <option value="occupied" @selected(old('status', $table->status) == 'occupied')>Terisi</option>
                                     </select>
                                 </div>
                                  @error('status')
@@ -64,10 +64,10 @@
                         {{-- Action Buttons --}}
                         <div class="mt-8 pt-5 border-t border-gray-200 flex items-center justify-end space-x-3">
                             <a href="{{ route('admin.tables.index') }}" class="px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
-                                Cancel
+                                Batal
                             </a>
                             <button type="submit" class="inline-flex items-center px-4 py-2 bg-slate-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-slate-700 focus:bg-slate-700 active:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150">
-                                Save Changes
+                                Simpan Perubahan
                             </button>
                         </div>
                     </form>
